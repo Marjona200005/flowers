@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en" ng-app="myApp">
+<head>
+  <meta charset="UTF-8">
+  <title>Flower store</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.6.9/angular.min.js"></script>
+  <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.6.9/angular-animate.js"></script>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
+  <script src="script.js"></script>
+</head>
+<body ng-controller="MainCtrl">
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM" crossorigin="anonymous"></script>
+  <nav ng-class="active">
+    <a href="#" class="home" ng-click="setActive('home')">Home</a>
+    <a href="#" class="projects" ng-click="setActive('projects')">Projects</a>
+    <a href="#" class="services" ng-click="setActive('services')">Services</a>
+    <a href="#" class="contact" ng-click="setActive('contact')">Contact</a>
+  </nav>
+
+  <p ng-if="!active">Click a menu item</p>
+
+  <!-- CARD PAGE: Card form + list -->
+  <div class="card-container-wrapper" ng-if="!active">
+    <form ng-submit="addCard()">
+      <input type="text" ng-model="newCard.title" placeholder="Flower Name" required>
+      <input type="text" ng-model="newCard.desc" placeholder="Description" required>
+      <input type="text" ng-model="newCard.image" placeholder="Image URL" required>
+      <button type="submit">Add Card</button>
+    </form>
+
+    <div class="card-container">
+      <div class="card" ng-repeat="card in cards" ng-mouseenter="hover = $index" ng-mouseleave="hover = null" ng-class="{hovered: hover === $index}">
+        <img ng-src="{{card.image}}" alt="{{card.title}}">
+        <div class="card-content">
+          <h3>{{card.title}}</h3>
+          <p>{{card.desc}}</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- HOME PAGE: User form + info -->
+  <section class="sectionanimate-fade" ng-show="active === 'home'">
+    <div class="yozuv">
+      <h2>Welcome to Our flower shop!</h2>
+      <p>From this site you can buy all types of flowers. Welcome!</p>
+      <div class="alert alert-info">
+        You can order on this page.
+      </div>
+      <form ng-submit="addOrder()">
+        <input type="text" ng-model="order.name" placeholder="Name" required>
+        <input type="text" ng-model="order.surname" placeholder="Surname" required>
+        <input type="text" ng-model="order.flower" placeholder="Flower Type" required>
+        <input type="number" ng-model="order.quantity" placeholder="Quantity" required>
+        <input type="tel" ng-model="order.phone" placeholder="Phone" required>
+        <button type="submit">Submit</button>
+      </form>
+      <div class="orders" ng-if="orders.length > 0">
+        <h3>Orders:</h3>
+        <ul>
+          <li ng-repeat="o in orders">
+            {{o.name}} {{o.surname}} - {{o.flower}} x{{o.quantity}} ({{o.phone}})
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+  <section class="sectionanimate-fade" ng-show="active === 'projects'">
+    <p>This video can be description to our products and markets. Watch this video to know more about...</p>
+    <img style="width: 500px;" src="https://images.pexels.com/photos/697259/pexels-photo-697259.jpeg?cs=srgb&dl=pexels-hieu-697259.jpg&fm=jpg" alt="">
+  </section>
+
+  <section class="sectionanimate-fade" ng-show="active === 'services'">
+    <div class="yozuv">
+      <h2>Our Services</h2>
+      <p>
+        Custom Bouquets. We design personalized flower arrangements for any occasion. <br><br>
+        Same-Day Delivery. Fast and reliable flower delivery within the same day. <br><br>
+        Event Decoration. Floral decor for weddings, birthdays, and corporate events. <br><br>
+        Gift Wrapping. Beautiful wrapping for flowers and gifts to impress your loved ones. <br><br>
+        Plant Care Tips. Guidance on how to keep your flowers and plants fresh longer.
+      </p>
+    </div>
+    <div class="rasm">
+      <img  width="100" src="https://cdn-icons-png.flaticon.com/512/9214/9214716.png" alt="Services">
+    </div>
+  </section>
+
+  <section class="sectionanimate-fade" ng-show="active === 'contact'">
+    <video autoplay muted controls src="https://v1.pinimg.com/videos/mc/720p/cc/e1/01/cce101bb72018e4df08fafa1a930a696.mp4"></video>
+    <div class="yozuv">
+      <h2>Contact Us</h2>
+      <p>Email: annahone@gmail.com</p>
+      <p>Phone: +998 90 123 45 67</p>
+      <button class="reset-btn" ng-click="reset()">Back to Cards</button>
+    </div>
+  </section>
+
+</body>
+</html>

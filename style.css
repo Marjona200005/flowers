@@ -1,0 +1,175 @@
+* { margin: 0; padding: 0; }
+body {
+  font: 15px/1.3 'Open Sans', sans-serif;
+  color: #5e5b64;
+  text-align: center;
+}
+.yozuv p{
+  font-size: 15px;
+}
+a:hover { text-decoration: none; }
+section, footer, header, aside, nav {
+  display: block;
+}
+nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 5px;
+  gap: 10px;
+  border-radius: 2px;
+  background-color: #e35885;
+  transition: 0.5s ease-in-out;
+}
+nav a {
+  color: #fff !important;
+  font-weight: bold;
+  font-size: 16px;
+  padding: 10px;
+  text-transform: uppercase;
+  text-decoration: none !important;
+  transition: background-color 0.25s;
+}
+nav a:first-child { border-radius: 2px 0 0 2px; }
+nav a:last-child { border-radius: 0 2px 2px 0; }
+
+/* Aktiv menyu class */
+nav.home .home,
+nav.projects .projects,
+nav.services .services,
+nav.contact .contact {
+  background-color: #cb84ce;
+}
+
+p {
+  font-size: 22px;
+  font-weight: bold;
+  color: #7d9098;
+}
+p b {
+  color: #fff;
+  background-color: #c4d7e0;
+  padding: 5px 10px;
+  border-radius: 2px;
+  font-size: 18px;
+  text-transform: uppercase;
+}
+
+/* Karta */
+.card-container {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  flex-wrap: wrap;
+  margin-top: 30px;
+}
+.card {
+  width: 200px;
+  border-radius: 12px;
+  overflow: hidden;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  border: 1px solid #ccc;
+}
+.card img {
+  width: 100%;
+  height: 120px;
+  object-fit: cover;
+}
+.card-content {
+  padding: 10px;
+}
+.card.hovered {
+  transform: scale(1.05);
+  box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+}
+.sectionanimate-fade{
+  display: flex;
+  gap: 50px;
+  padding: 10px;
+  justify-content: center;
+}
+.sectionanimate-fade img{
+  width: 300px;
+  height: 400px;
+  margin-left: 200px;
+}
+
+.sectionanimate-fade p{
+  width: 500px;
+  margin-top: 80px;
+}
+
+
+.rasm img{
+  width: 50px;
+  height: 50px;
+}
+.yozuv button{
+  width: 100px;
+  height: 50px;
+  border-radius: 20px;
+  background-color: #e0356c;
+  color: white;
+  border: 0;
+}
+.yozuv button:hover{
+  opacity: 70%;
+  transition: 0.3s;
+}
+.yozuv p{
+  margin: 10px 20px;
+}
+.sectionanimate-fade img{
+  width: 400px;
+  height: 500px;
+}
+/* Section animatsiyasi */
+.animate-fade.ng-hide {
+  opacity: 0;
+}
+.animate-fade.ng-hide-add,
+.animate-fade.ng-hide-remove {
+  transition: all 0.5s ease;
+}
+video{
+  width:auto;
+  height: 400px;
+}
+form {
+  margin: 20px auto;
+  padding: 10px;
+  max-width: 400px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+form input, form button {
+  padding: 8px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+}
+
+form button {
+  background-color: #e0356c;
+  color: white;
+  border: none;
+  cursor: pointer;
+}
+
+form button:hover {
+  opacity: 0.8;
+}
+
+.orders ul {
+  list-style: none;
+  padding: 0;
+  margin-top: 10px;
+}
+
+.orders li {
+  background-color: #f0f0f0;
+  padding: 6px;
+  border-radius: 4px;
+  margin-bottom: 5px;
+}
